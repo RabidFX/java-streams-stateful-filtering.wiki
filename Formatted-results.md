@@ -46,13 +46,50 @@ Implementation|Result (µs)|Rank
 IndexedRemoval|36080|1
 CustomCollector|38100|1
 StatefulPredicate|38100|1
-Straightforward|42100|2
+Straightforward|42100|1
 ComparatorHack2|56150|2
 ComparatorHack|72150|3
 
 The results are improving overall, with some specific effects: 
 - The performance of the Straightforward approach is significantly reduced when all the items match the predicate. This is expected as no items will be filtered out in the first pass.
 - The Custom collector approach performance rises when is no item or all items matching the predicate, as one of the TreeSets will be empty. This rise in performance is even more noticeable when no item match, probably because the removal operation is skipped entirely. 
+
+### First increase in list size
+
+Due to the different number of sorting operations on the items in each algorithm, it was interesting to see how they would perform when the small input set was raised to a more important number.
+
+#### Medium set, mixed
+Implementation|Result (ms)|Rank
+------------ | ------------- | ----------
+StatefulPredicate|429|1
+IndexedRemoval|431|1
+Straightforward|471|1
+ComparatorHack2|549|2
+CustomCollector|585|2
+ComparatorHack|848|3
+
+#### Medium set, all match
+Implementation|Result (ms)|Rank
+------------ | ------------- | ----------
+IndexedRemoval|425|1
+StatefulPredicate|441|1
+CustomCollector|449|1
+Straightforward|521|2
+ComparatorHack2|521|2
+ComparatorHack|627|3
+
+#### Medium set, no match
+Implementation|Result (ms)|Rank
+------------ | ------------- | ----------
+StatefulPredicate|423|1
+IndexedRemoval|425|1
+CustomCollector|433|1
+Straightforward|443|1
+ComparatorHack2|527|2
+ComparatorHack|620|3
+
+The results are roughtly the same in terms of relative performance, with the same problems. 
+- The Custom collector approach seems to suffer less than the others from the rise in input size.
 
 ### List size shrinking
 
@@ -136,24 +173,6 @@ CustomCollector|simpleLargeNoPear|7797124|5928
 IndexedRemoval|simpleLargeNoPear|7703436|6127
 StatefulPredicate|simpleLargeNoPear|7658348|4506
 Straightforward|simpleLargeNoPear|7714025|2197
-ComparatorHack2|simpleMediumAllPears|521469|699
-ComparatorHack|simpleMediumAllPears|627675|434
-CustomCollector|simpleMediumAllPears|449345|680
-IndexedRemoval|simpleMediumAllPears|427190|620
-StatefulPredicate|simpleMediumAllPears|441310|314
-Straightforward|simpleMediumAllPears|521264|445
-ComparatorHack2|simpleMediumMixed|549446|788
-ComparatorHack|simpleMediumMixed|848206|800
-CustomCollector|simpleMediumMixed|585678|924
-IndexedRemoval|simpleMediumMixed|431283|471
-StatefulPredicate|simpleMediumMixed|429127|294
-Straightforward|simpleMediumMixed|471294|247
-ComparatorHack2|simpleMediumNoPear|527513|820
-ComparatorHack|simpleMediumNoPear|620153|4763
-CustomCollector|simpleMediumNoPear|433170|558
-IndexedRemoval|simpleMediumNoPear|425266|937
-StatefulPredicate|simpleMediumNoPear|423118|245
-Straightforward|simpleMediumNoPear|443250|730
 
 #### With complex objects:
 
