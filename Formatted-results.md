@@ -89,11 +89,84 @@ ComparatorHack2|527|2
 ComparatorHack|620|3
 
 The results are roughtly the same in terms of relative performance, with the same problems. 
-- The Custom collector approach seems to suffer less than the others from the rise in input size.
+- The Custom collector approach seems to suffer less than the others from the rise in input size, but this isn't very significant.
 
-### List size shrinking
+### Second increase in list size
 
-Another interesting metric was to mix two of the sizes. Here, we start with a large number of items, and only want to select a small number of them. 
+In order to confirm observations when the input size increases, I raised the input size again, to a large number of items.
+
+#### Large set, mixed
+Implementation|Result (ms)|Rank
+------------ | ------------- | ----------
+StatefulPredicate|7675|1
+IndexedRemoval|7678|1
+Straightforward|8150|1
+ComparatorHack2|8830|1
+CustomCollector|10926|2
+ComparatorHack|12730|3
+
+#### Large set, all match
+Implementation|Result (ms)|Rank
+------------ | ------------- | ----------
+IndexedRemoval|7630|1
+StatefulPredicate|7675|1
+CustomCollector|7745|1
+Straightforward|8630|2
+ComparatorHack2|8700|2
+ComparatorHack|9665|3
+
+#### Large set, no match
+Implementation|Result (ms)|Rank
+------------ | ------------- | ----------
+StatefulPredicate|7655|1
+IndexedRemoval|7705|1
+Straightforward|7715|1
+CustomCollector|7795|1
+ComparatorHack2|8680|2
+ComparatorHack|9700|3
+
+The relative performance of the various algorithms seems to evolve as expected with the rise of the input size. 
+
+### Introduction of complex objects
+
+However, the rise of the input size might be of little significance as the comparisons are performed fast. I introduced more complex objects in the input, which would significantly slow the process when compared. I repeated all tests.
+
+#### Basic test, small set, complex items
+Implementation|Result (µs)|Rank
+------------ | ------------- | ----------
+IndexedRemoval|38100|1
+StatefulPredicate|38100|1
+Straightforward|42100|1
+ComparatorHack2|56150|2
+CustomCollector|60150|2
+ComparatorHack|96300|3
+
+#### Small set, complex items, all match
+Implementation|Result (µs)|Rank
+------------ | ------------- | ----------
+IndexedRemoval|40000|1
+StatefulPredicate|40100|1
+CustomCollector|48100|2
+ComparatorHack2|50100|2
+Straightforward|52100|2
+ComparatorHack|70150|3
+
+#### Small set, complex items, no match
+Implementation|Result (µs)|Rank
+------------ | ------------- | ----------
+IndexedRemoval|36100|1
+CustomCollector|40100|1
+StatefulPredicate|40100|1
+Straightforward|40100|1
+ComparatorHack2|52150|2
+ComparatorHack|70100|3
+
+ComparatorHack2|complexLargeMixed|8844637|7121
+ComparatorHack|complexLargeMixed|12702874|4642
+CustomCollector|complexLargeMixed|10950833|7099
+IndexedRemoval|complexLargeMixed|7704038|4382
+StatefulPredicate|complexLargeMixed|7690234|4176
+Straightforward|complexLargeMixed|8172279|3640
 
 ComparatorHack2|complexLargeAllPears|8665699|8344
 ComparatorHack|complexLargeAllPears|9693628|4742
@@ -101,12 +174,7 @@ CustomCollector|complexLargeAllPears|7725070|49872
 IndexedRemoval|complexLargeAllPears|7671531|4176
 StatefulPredicate|complexLargeAllPears|7659838|3054
 Straightforward|complexLargeAllPears|8671268|5131
-ComparatorHack2|complexLargeMixed|8844637|7121
-ComparatorHack|complexLargeMixed|12702874|4642
-CustomCollector|complexLargeMixed|10950833|7099
-IndexedRemoval|complexLargeMixed|7704038|4382
-StatefulPredicate|complexLargeMixed|7690234|4176
-Straightforward|complexLargeMixed|8172279|3640
+
 ComparatorHack2|complexLargeNoPear|8697382|1724
 ComparatorHack|complexLargeNoPear|9709099|7928
 CustomCollector|complexLargeNoPear|7735823|6515
@@ -131,48 +199,17 @@ CustomCollector|complexMediumNoPear|413154|336
 IndexedRemoval|complexMediumNoPear|421093|365
 StatefulPredicate|complexMediumNoPear|433153|470
 Straightforward|complexMediumNoPear|431222|348
-ComparatorHack2|complexSmallAllPears|50147|71
-ComparatorHack|complexSmallAllPears|70168|49
-CustomCollector|complexSmallAllPears|48131|76
-IndexedRemoval|complexSmallAllPears|40096|21
-StatefulPredicate|complexSmallAllPears|40106|48
-Straightforward|complexSmallAllPears|52141|77
-ComparatorHack2|complexSmallMixed|56141|49
-ComparatorHack|complexSmallMixed|96259|77
-CustomCollector|complexSmallMixed|60162|60
-IndexedRemoval|complexSmallMixed|38104|56
-StatefulPredicate|complexSmallMixed|38097|22
-Straightforward|complexSmallMixed|42109|44
-ComparatorHack2|complexSmallNoPear|52145|15
-ComparatorHack|complexSmallNoPear|70195|174
-CustomCollector|complexSmallNoPear|40117|111
-IndexedRemoval|complexSmallNoPear|36100|11
-StatefulPredicate|complexSmallNoPear|40107|47
-Straightforward|complexSmallNoPear|40100|44
+
+### List size shrinking
+
+Another interesting metric was to mix two of the sizes. Here, we start with a large number of items, and only want to select a small number of them. 
+
 ComparatorHack2|simpleDownsizeMixed|8940065|4165
 ComparatorHack|simpleDownsizeMixed|7734661|3786
 CustomCollector|simpleDownsizeMixed|11188646|2632
 IndexedRemoval|simpleDownsizeMixed|7670645|3297
 StatefulPredicate|simpleDownsizeMixed|7709992|13051
 Straightforward|simpleDownsizeMixed|8149723|4001
-ComparatorHack2|simpleLargeAllPears|8700881|4524
-ComparatorHack|simpleLargeAllPears|9666894|4844
-CustomCollector|simpleLargeAllPears|7744778|2338
-IndexedRemoval|simpleLargeAllPears|7630363|5505
-StatefulPredicate|simpleLargeAllPears|7676272|4736
-Straightforward|simpleLargeAllPears|8632149|8832
-ComparatorHack2|simpleLargeMixed|8831496|1916
-ComparatorHack|simpleLargeMixed|12731533|9734
-CustomCollector|simpleLargeMixed|10926256|3463
-IndexedRemoval|simpleLargeMixed|7678455|6041
-StatefulPredicate|simpleLargeMixed|7676350|5073
-Straightforward|simpleLargeMixed|8153201|8026
-ComparatorHack2|simpleLargeNoPear|8677644|6443
-ComparatorHack|simpleLargeNoPear|9700877|7018
-CustomCollector|simpleLargeNoPear|7797124|5928
-IndexedRemoval|simpleLargeNoPear|7703436|6127
-StatefulPredicate|simpleLargeNoPear|7658348|4506
-Straightforward|simpleLargeNoPear|7714025|2197
 
 #### With complex objects:
 
