@@ -1,31 +1,62 @@
 # Results
 
-## Methodology
+## Methodology and processed results
 
 In order to test all the possible implementations, I implemented them in a benchmarking harness that ran the same JMH benchmarks for all implementations.
+
 3 warm-up runs were used to allow for JVM optimizations, then 5 measures were taken for each "implementation / test suite" couple. All processing happened in a serial way, on a single thread.
 
-## Conclusions
+For the following results calculation, when a test required a "small number" of items, I took 10, when it was a "medium number", it was 50, and a "large number" was 500.
 
-## Processed data
+The data was obtained by rounding the mean value of the tests according to the precision showed by the deviation from the mean. I am aware that this data is not very well managed, and plan to do something about it in the weeks to come.
 
-Here is the processed data from the tests. Raw data can be accessed at the bottom of the page.
-This was obtained by rounding the mean value of the tests according to the precision showed by the deviation from the mean. I am aware that this data is not very well managed, and plan to do something about it in the weeks to come.
+### First test
+
+The first idea was to take a relatively small number of simple items, and run them through the various implementations, to get an initial sort on small, simple lists.
+
+#### Basic test
+Implementation|Result (µs)|Rank
+------------ | ------------- | ----------
+Straightforward|38100|1
+IndexedRemoval|38100|1
+StatefulPredicate|42100|1
+ComparatorHack2|58100|2
+CustomCollector|58100|2
+ComparatorHack|96200|3
+
+The Straightforward approach is the most performant here, on par with the Indexed removal method and the Stateful predicate. Error margins did not place them significantly apart. The Comparator hack with dummy is a bit behind, along with the Custom collector solution. The first Comparator Hack is dead last, significantly behind other implementations.
+
+### Variations in list composition
+
+The next idea was to introduce variations in the list composition. In this second test, all items matched the predicate. In the third one, none of them did.
+
+#### All match
+Implementation|Result (µs)|Rank
+------------ | ------------- | ----------
+IndexedRemoval|36050|1
+StatefulPredicate|38100|1
+Straightforward|50150|2
+ComparatorHack2|52100|2
+CustomCollector|52100|2
+ComparatorHack|72100|3
+
+#### No match
+Implementation|Result (µs)|Rank
+------------ | ------------- | ----------
+IndexedRemoval|36080|1
+CustomCollector|38100|1
+StatefulPredicate|38100|1
+Straightforward|42100|2
+ComparatorHack2|56150|2
+ComparatorHack|72150|3
+
+The results are improving overall, with some specific effects: 
+- The performance of the Straightforward approach is significantly reduced when all the items match the predicate. This is expected as no items will be filtered out in the first pass.
+- The Custom collector approach performance rises when is no item or all items matching the predicate, as one of the TreeSets will be empty. This rise in performance is even more noticeable when no item match, probably because the removal operation is skipped entirely. 
 
 ### List size shrinking
 
 Another interesting metric was to mix two of the sizes. Here, we start with a large number of items, and only want to select a small number of them. 
-
-#### With complex objects:
-
-Implementation|Result (ms)
------------- | ------------- 
-ComparatorHack2|8870
-ComparatorHack|7760
-CustomCollector|11080
-IndexedRemoval|7640
-StatefulPredicate|7660
-Straightforward|8170
 
 ComparatorHack2|complexLargeAllPears|8665699|8344
 ComparatorHack|complexLargeAllPears|9693628|4742
@@ -123,21 +154,20 @@ CustomCollector|simpleMediumNoPear|433170|558
 IndexedRemoval|simpleMediumNoPear|425266|937
 StatefulPredicate|simpleMediumNoPear|423118|245
 Straightforward|simpleMediumNoPear|443250|730
-ComparatorHack2|simpleSmallAllPears|52130|40
-ComparatorHack|simpleSmallAllPears|72183|82
-CustomCollector|simpleSmallAllPears|52131|35
-IndexedRemoval|simpleSmallAllPears|36092|28
-StatefulPredicate|simpleSmallAllPears|38099|25
-Straightforward|simpleSmallAllPears|50142|92
-ComparatorHack2|simpleSmallMixed|58156|63
-ComparatorHack|simpleSmallMixed|96245|100
-CustomCollector|simpleSmallMixed|58161|89
-IndexedRemoval|simpleSmallMixed|38108|46
-StatefulPredicate|simpleSmallMixed|42107|44
-Straightforward|simpleSmallMixed|38104|52
-ComparatorHack2|simpleSmallNoPear|56147|89
-ComparatorHack|simpleSmallNoPear|72173|59
-CustomCollector|simpleSmallNoPear|38103|45
-IndexedRemoval|simpleSmallNoPear|36084|7
-StatefulPredicate|simpleSmallNoPear|38107|101
-Straightforward|simpleSmallNoPear|42114|58|
+
+#### With complex objects:
+
+Implementation|Result (ms)|Rank
+------------ | ------------- | ----------
+IndexedRemoval|7640|1
+StatefulPredicate|7660|1
+ComparatorHack|7760|1
+Straightforward|8170|2
+ComparatorHack2|8870|2
+CustomCollector|11080|3
+
+## Conclusions
+
+## Raw data
+
+Raw data from my most recent run can be accessed here.
