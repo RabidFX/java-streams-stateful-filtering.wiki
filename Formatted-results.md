@@ -161,6 +161,30 @@ Straightforward|40100|1
 ComparatorHack2|52150|2
 ComparatorHack|70100|3
 
+#### Medium set, complex items, mixed items
+Implementation|Result (µs)|Rank
+------------ | ------------- | ----------
+ComparatorHack2|complexMediumMixed|545509|751
+ComparatorHack|complexMediumMixed|838357|1150
+CustomCollector|complexMediumMixed|609814|831
+IndexedRemoval|complexMediumMixed|435214|308
+StatefulPredicate|complexMediumMixed|429097|248
+Straightforward|complexMediumMixed|467217|354
+
+ComparatorHack2|complexMediumAllPears|525293|436
+ComparatorHack|complexMediumAllPears|623708|746
+CustomCollector|complexMediumAllPears|455157|209
+IndexedRemoval|complexMediumAllPears|427170|717
+StatefulPredicate|complexMediumAllPears|431205|346
+Straightforward|complexMediumAllPears|521313|485
+
+ComparatorHack2|complexMediumNoPear|531315|354
+ComparatorHack|complexMediumNoPear|617723|1042
+CustomCollector|complexMediumNoPear|413154|336
+IndexedRemoval|complexMediumNoPear|421093|365
+StatefulPredicate|complexMediumNoPear|433153|470
+Straightforward|complexMediumNoPear|431222|348
+
 ComparatorHack2|complexLargeMixed|8844637|7121
 ComparatorHack|complexLargeMixed|12702874|4642
 CustomCollector|complexLargeMixed|10950833|7099
@@ -181,24 +205,6 @@ CustomCollector|complexLargeNoPear|7735823|6515
 IndexedRemoval|complexLargeNoPear|7680276|5103
 StatefulPredicate|complexLargeNoPear|7664530|4898
 Straightforward|complexLargeNoPear|7690432|1257
-ComparatorHack2|complexMediumAllPears|525293|436
-ComparatorHack|complexMediumAllPears|623708|746
-CustomCollector|complexMediumAllPears|455157|209
-IndexedRemoval|complexMediumAllPears|427170|717
-StatefulPredicate|complexMediumAllPears|431205|346
-Straightforward|complexMediumAllPears|521313|485
-ComparatorHack2|complexMediumMixed|545509|751
-ComparatorHack|complexMediumMixed|838357|1150
-CustomCollector|complexMediumMixed|609814|831
-IndexedRemoval|complexMediumMixed|435214|308
-StatefulPredicate|complexMediumMixed|429097|248
-Straightforward|complexMediumMixed|467217|354
-ComparatorHack2|complexMediumNoPear|531315|354
-ComparatorHack|complexMediumNoPear|617723|1042
-CustomCollector|complexMediumNoPear|413154|336
-IndexedRemoval|complexMediumNoPear|421093|365
-StatefulPredicate|complexMediumNoPear|433153|470
-Straightforward|complexMediumNoPear|431222|348
 
 ### List size shrinking
 
