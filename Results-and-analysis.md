@@ -161,29 +161,35 @@ Straightforward|40100|1
 ComparatorHack2|52150|2
 ComparatorHack|70100|3
 
-#### Medium set, complex items, mixed items
-Implementation|Result (µs)|Rank
+#### Medium set, complex items, mixed
+Implementation|Result (ms)|Rank
 ------------ | ------------- | ----------
-ComparatorHack2|complexMediumMixed|545509|751
-ComparatorHack|complexMediumMixed|838357|1150
-CustomCollector|complexMediumMixed|609814|831
-IndexedRemoval|complexMediumMixed|435214|308
-StatefulPredicate|complexMediumMixed|429097|248
-Straightforward|complexMediumMixed|467217|354
+StatefulPredicate|429|1
+IndexedRemoval|435|1
+Straightforward|467|1
+ComparatorHack2|545|2
+CustomCollector|610|2
+ComparatorHack|838|3
 
-ComparatorHack2|complexMediumAllPears|525293|436
-ComparatorHack|complexMediumAllPears|623708|746
-CustomCollector|complexMediumAllPears|455157|209
-IndexedRemoval|complexMediumAllPears|427170|717
-StatefulPredicate|complexMediumAllPears|431205|346
-Straightforward|complexMediumAllPears|521313|485
+#### Medium set, complex items, all match
+Implementation|Result (ms)|Rank
+------------ | ------------- | ----------
+IndexedRemoval|427|1
+StatefulPredicate|431|1
+CustomCollector|455|1
+Straightforward|521|2
+ComparatorHack2|525|2
+ComparatorHack|623|3
 
-ComparatorHack2|complexMediumNoPear|531315|354
-ComparatorHack|complexMediumNoPear|617723|1042
-CustomCollector|complexMediumNoPear|413154|336
-IndexedRemoval|complexMediumNoPear|421093|365
-StatefulPredicate|complexMediumNoPear|433153|470
-Straightforward|complexMediumNoPear|431222|348
+#### Medium set, complex items, no match
+Implementation|Result (ms)|Rank
+------------ | ------------- | ----------
+CustomCollector|413|1
+IndexedRemoval|421|1
+Straightforward|431|1
+StatefulPredicate|433|1
+ComparatorHack2|531|2
+ComparatorHack|617|3
 
 ComparatorHack2|complexLargeMixed|8844637|7121
 ComparatorHack|complexLargeMixed|12702874|4642
