@@ -1,4 +1,11 @@
-# Results
+# Results and analysis
+
+## Conclusions
+
+* In the case of serial processing of individually simple items, both the Indexed Removal and Stateful Predicate methods have shown a better performance overall.
+* The Straightforward approach is right next, with a treatment time rising with the proportion of matching items. 
+* The Custom Collector and Comparator Hack second variant have shown average performance in all cases, with the Custom Collector performance rising when all or no item match. 
+* The first variant of the Comparator Hack was relatively less performant in most of the tested situations, except when there was a significant shrinkage between the input and output.
 
 ## Methodology and processed results
 
@@ -191,50 +198,53 @@ StatefulPredicate|433|1
 ComparatorHack2|531|2
 ComparatorHack|617|3
 
-ComparatorHack2|complexLargeMixed|8844637|7121
-ComparatorHack|complexLargeMixed|12702874|4642
-CustomCollector|complexLargeMixed|10950833|7099
-IndexedRemoval|complexLargeMixed|7704038|4382
-StatefulPredicate|complexLargeMixed|7690234|4176
-Straightforward|complexLargeMixed|8172279|3640
+#### Large set, complex items, mixed
+Implementation|Result (ms)|Rank
+------------ | ------------- | ----------
+StatefulPredicate|7690|1
+IndexedRemoval|7700|1
+Straightforward|8170|1
+ComparatorHack2|8845|1
+CustomCollector|10950|2
+ComparatorHack|12700|3
 
-ComparatorHack2|complexLargeAllPears|8665699|8344
-ComparatorHack|complexLargeAllPears|9693628|4742
-CustomCollector|complexLargeAllPears|7725070|49872
-IndexedRemoval|complexLargeAllPears|7671531|4176
-StatefulPredicate|complexLargeAllPears|7659838|3054
-Straightforward|complexLargeAllPears|8671268|5131
+#### Large set, complex items, all match
+Implementation|Result (ms)|Rank
+------------ | ------------- | ----------
+StatefulPredicate|7660|1
+IndexedRemoval|7670|1
+CustomCollector|7700|1
+ComparatorHack2|8660|2
+Straightforward|8670|2
+ComparatorHack|9690|3
 
-ComparatorHack2|complexLargeNoPear|8697382|1724
-ComparatorHack|complexLargeNoPear|9709099|7928
-CustomCollector|complexLargeNoPear|7735823|6515
-IndexedRemoval|complexLargeNoPear|7680276|5103
-StatefulPredicate|complexLargeNoPear|7664530|4898
-Straightforward|complexLargeNoPear|7690432|1257
+#### Large set, complex items, no match
+Implementation|Result (ms)|Rank
+------------ | ------------- | ----------
+StatefulPredicate|7660|1
+IndexedRemoval|7680|1
+Straightforward|7690|1
+CustomCollector|7740|1
+ComparatorHack2|8700|2
+ComparatorHack|9710|3
+
+Adding a sleep of 100 ns to getters and equals methods did not generate a significant increase in the computation times, even with 500 elements, as they were expected to be shorter. It would be interesting to raise the delay to 100 µs and see what happens.
 
 ### List size shrinking
 
 Another interesting metric was to mix two of the sizes. Here, we start with a large number of items, and only want to select a small number of them. 
 
-ComparatorHack2|simpleDownsizeMixed|8940065|4165
-ComparatorHack|simpleDownsizeMixed|7734661|3786
-CustomCollector|simpleDownsizeMixed|11188646|2632
-IndexedRemoval|simpleDownsizeMixed|7670645|3297
-StatefulPredicate|simpleDownsizeMixed|7709992|13051
-Straightforward|simpleDownsizeMixed|8149723|4001
-
-#### With complex objects:
-
+#### Large input to small selection
 Implementation|Result (ms)|Rank
 ------------ | ------------- | ----------
-IndexedRemoval|7640|1
-StatefulPredicate|7660|1
-ComparatorHack|7760|1
-Straightforward|8170|2
-ComparatorHack2|8870|2
-CustomCollector|11080|3
+IndexedRemoval|7670|1
+StatefulPredicate|7700|1
+ComparatorHack|7735|1
+Straightforward|8150|1
+ComparatorHack2|8940|2
+CustomCollector|11190|3
 
-## Conclusions
+The most notable evolution is the performance of the comparator hack rising to best levels.
 
 ## Raw data
 
