@@ -15,7 +15,7 @@ In order to test all the possible implementations, I implemented them in a bench
 
 For the following results calculation, when a test required a "small number" of items, I took 10, when it was a "medium number", it was 50, and a "large number" was 500.
 
-The data was obtained by rounding the mean value of the tests according to the precision showed by the deviation from the mean. I am aware that this data is not very well managed, and plan to do something about it in the weeks to come.
+The data was obtained by rounding the mean value of the tests according to the precision showed by the deviation from the mean. I am aware that this data is not very well managed, but sadly, time was of the essence when working on this.
 
 ### First test
 
